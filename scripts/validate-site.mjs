@@ -27,7 +27,7 @@ for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   const resolved = path.resolve(root, file);
   if (!resolved.startsWith(`${root}${path.sep}`) || !fs.existsSync(resolved)) fail(`Rendered local asset is missing or outside the site: ${file}`);
 }
-for (const id of ['home', 'experience', 'work', 'education', 'skills', 'contact']) {
+for (const id of ['home', 'expertise', 'work', 'experience', 'skills', 'education', 'contact']) {
   if (!ids.includes(id)) fail(`Prerendered HTML is missing section ${id}.`);
 }
 for (const marker of ['class="skip-link"', 'id="theme-toggle"', 'id="main"', 'id="nav-toggle"', 'aria-controls="primary-nav"']) {
@@ -40,7 +40,7 @@ try {
   if (JSON.stringify(schema.knowsAbout) !== JSON.stringify(data?.seo?.knowsAbout)) fail('JSON-LD knowsAbout differs from content.');
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
   const work = blocks.find((block) => block['@type'] === 'ItemList');
-  const studies = data?.selectedWork?.items?.filter(item => item.featured) || [];
+  const studies = data?.selectedWork?.items || [];
   if (work?.itemListElement?.length !== studies.length) fail('Professional work structured data differs from content.');
   studies.forEach((study, i) => {
     const item = work?.itemListElement?.[i]?.item;
@@ -71,23 +71,17 @@ if (data?.person) {
 }
 if (/tel:|(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}/i.test(html)) fail('Public HTML contains a phone number.');
 if (/\b(?:data\s+(?:(?:and|&amp;)\s+operations\s+)?analyst|(?:solutions?|data|salesforce)\s+architect|business\s+systems\s+analyst)\b/i.test(html)) fail('Public HTML contains an inflated role title.');
-if (html.indexOf('id="work"') > html.indexOf('id="experience"')) fail('Selected Professional Work must appear before Experience.');
-if ((html.match(/class="work-card"/g) || []).length !== 6) fail('Rendered portfolio must have six professional case studies.');
-if ((html.match(/<details class="case-study">/g) || []).length !== 6) fail('Each professional case study must have a native disclosure.');
-if (/class="(?:capability-area|work-example|audit-process|example-label|example-impact|tool-list|capability-nav|hero-panel|development-card)/.test(html)) fail('Retired portfolio markup remains.');
+const studies = data?.selectedWork?.items || [];
+if ((html.match(/<details id="work-[a-z0-9-]+" class="case-study">/g) || []).length !== studies.length) fail('Each case study needs a native disclosure.');
 if (ids.includes('impact') || ids.includes('resume') || /class="(?:impact-metric|example-scale|resume-panel)|<form\b/.test(html)) fail('Standalone metrics, scale badges, resume panels, and contact forms are retired.');
-const sectionOrder = ['home','work','experience',...(data?.projects ? ['projects'] : []),'education','skills','contact'];
+const sectionOrder = ['home','expertise','work','experience',...(data?.projects ? ['projects'] : []),'skills','education','contact'];
 for (let i = 1; i < sectionOrder.length; i++) {
-  if (html.indexOf(`id="${sectionOrder[i-1]}"`) >= html.indexOf(`id="${sectionOrder[i]}"`)) fail('The portfolio section order must be Hero, Selected Professional Work, Experience, Independent Projects, Credentials, Toolkit, Contact.');
+  if (html.indexOf(`id="${sectionOrder[i-1]}"`) >= html.indexOf(`id="${sectionOrder[i]}"`)) fail(`Portfolio sections must follow this order: ${sectionOrder.join(', ')}.`);
 }
-for (const study of data?.selectedWork?.items || []) {
-  if (!study.featured) {
-    if (ids.includes(`work-${study.id}`)) fail(`Unfeatured case study ${study.id} must not appear on the page.`);
-    continue;
-  }
-  if (!ids.includes(`work-${study.id}`)) fail(`Case study ${study.id} is missing from prerendered HTML.`);
-  for (const field of ['title', 'summary', 'challenge', 'role', 'approach', 'outcome']) {
-    if (!html.includes(escapeHtml(study[field]))) fail(`Case study ${study.id}.${field} is missing from prerendered HTML.`);
+for (const study of studies) {
+  if (!ids.includes(`work-${study.id}`)) fail(`Missing case study ${study.id}.`);
+  for (const value of [study.title, study.summary, study.challenge, study.approach, study.outcome, ...(study.flow || [])]) {
+    if (!html.includes(escapeHtml(value))) fail(`Missing content for case study ${study.id}.`);
   }
 }
 if (/magazine circulation/i.test(html)) fail('Magazine Circulation must not appear as featured work.');
@@ -96,8 +90,9 @@ if (/\bfetch\(/.test(read('js/script.js'))) fail('Browser content must not depen
 if (read('CNAME').trim() !== 'ryanscott.org') fail('CNAME must contain only ryanscott.org.');
 const styles = read('css/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
 if ((styles.match(/{/g) || []).length !== (styles.match(/}/g) || []).length) fail('CSS has unbalanced braces.');
-const publicFiles = ['index.html', 'css/styles.css', 'js/script.js', 'data/site.json', 'favicon.svg', 'CNAME', '.nojekyll'];
+const publicFiles = ['index.html', 'css/styles.css', 'js/script.js', 'assets/data-layers.svg', 'favicon.svg', 'CNAME', '.nojekyll'];
 for (const project of data?.projects?.items || []) {
+  if (project.preview) publicFiles.push(project.preview);
   if (!project.href.startsWith('/projects/')) continue;
   const relative = project.href.slice(1);
   if (!fs.existsSync(path.join(root, relative, 'index.html'))) {
@@ -120,6 +115,10 @@ for (const file of publicFiles) {
   const artifact = path.join(root, 'dist', file);
   if (!fs.existsSync(artifact)) fail(`Build artifact is missing ${file}. Run node scripts/build.mjs.`);
   else if (!fs.readFileSync(artifact).equals(fs.readFileSync(path.join(root, file)))) fail(`Build artifact differs from ${file}. Rebuild before deployment.`);
+}
+for (const file of fs.readdirSync(path.join(root, 'dist'), {recursive: true})) {
+  const filename = path.join(root, 'dist', file);
+  if (fs.statSync(filename).isFile() && !publicFiles.some(asset => path.normalize(asset) === file)) fail(`Unexpected published file: ${file}`);
 }
 const workflow = read('.github/workflows/pages.yml');
 if (!workflow.includes('node scripts/build.mjs') || !workflow.includes('node scripts/validate-site.mjs') || !workflow.includes('path: ./dist')) fail('Pages workflow must build, validate, and publish dist/.');

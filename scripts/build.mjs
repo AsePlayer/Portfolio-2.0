@@ -26,7 +26,10 @@ export function buildSite() {
   fs.mkdirSync(output, { recursive: true });
   fs.writeFileSync(path.join(output, 'index.html'), html);
   // Publish only public assets and the configured general résumé, never other variants.
-  const assets = ['css/styles.css', 'js/script.js', 'data/site.json', 'favicon.svg', 'CNAME', '.nojekyll'];
+  const assets = ['css/styles.css', 'js/script.js', 'assets/data-layers.svg', 'favicon.svg', 'CNAME', '.nojekyll'];
+  for (const project of data.projects?.items || []) {
+    if (project.preview) assets.push(project.preview);
+  }
   if (data.person.resume) assets.push(data.person.resume);
   if (data.seo.image) assets.push(data.seo.image.path);
   for (const asset of new Set(assets)) {

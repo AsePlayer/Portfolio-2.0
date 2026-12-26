@@ -10,15 +10,15 @@ import os from 'node:os';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/site.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'templates/index.html'), 'utf8');
-const examples = (content) => content.selectedWork.items.filter(item => item.featured);
+const examples = (content) => content.selectedWork.items;
 const structuredData = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 
 test('professional case studies, credentials, and contact ship as HTML', () => {
   assert.deepEqual(validateContent(data, root), []);
   const html = renderDocument(data, template, 2026);
-  for (const value of [data.hero.subheadline, data.selectedWork.headline, data.selectedWork.intro,
-    ...examples(data).flatMap(item => [item.title, item.summary, item.challenge, item.role, item.approach, item.outcome, ...item.technologies]),
-    data.contact.text, ...data.experience.development.items.map(item => item.title)]) {
+  for (const value of [data.hero.subheadline, data.selectedWork.headline, ...data.expertise.items.flatMap(item => [item.title, item.text]),
+    ...examples(data).flatMap(item => [item.title, item.summary, item.challenge, item.approach, item.outcome, ...(item.flow || []), ...item.technologies]),
+    data.contact.text, ...data.education.items.map(item => item.title)]) {
     assert.ok(html.includes(escapeHtml(value)), 'Missing content: ' + value);
   }
   assert.ok(html.includes('href="mailto:' + data.person.email + '"'));
@@ -63,48 +63,54 @@ test('broken anchors, unsafe URLs, public phone numbers, and résumé traversal 
   }
 });
 
-test('grouped roles and optional résumé continue to work', () => {
+test('experience distinguishes independent work and the earlier volunteer period', () => {
+  const html = renderDocument(data, template);
+  for (const item of data.experience.items) {
+    for (const value of [item.role, item.organization, item.date, item.text]) assert.ok(html.includes(escapeHtml(value)));
+  }
+  assert.match(data.experience.items[1].text, /independent developer/);
+  assert.match(data.experience.items[2].note, /volunteered .*2015 to 2017/);
+  assert.ok(html.includes(data.experience.items[2].note));
+});
+
+test('a missing optional résumé or profile leaves no empty links', () => {
   const copy = structuredClone(data);
-  copy.experience.items[2].roles = [{date: '2015 - 2022', role: 'QA', text: 'Reproduced defects.'}];
   copy.person.resume = '';
-  copy.nav = copy.nav.filter((item) => item.href.startsWith('#'));
-  copy.hero.actions = copy.hero.actions.filter((item) => item.href.startsWith('#'));
+  copy.links.github = '';
+  copy.nav = copy.nav.filter(item => item.href.startsWith('#'));
+  copy.hero.actions = copy.hero.actions.filter(item => item.href.startsWith('#'));
   assert.deepEqual(validateContent(copy, root), []);
-  const html = renderDocument(copy, template, 2026);
-  assert.ok(html.includes('role-progression'));
-  assert.ok(!html.includes('id="resume"'));
+  assert.doesNotMatch(renderDocument(copy, template), /href=""|href="[^"]+\.pdf"|GitHub profile/);
 });
 
-test('six case studies precede compact experience with native, accessible disclosures', () => {
-  const html = renderDocument(data, template, 2026);
-  const order = ['home', 'work', 'experience', 'projects', 'education', 'skills', 'contact'];
-  for (let i = 1; i < order.length; i++) {
-    assert.ok(html.indexOf('id="' + order[i - 1] + '"') < html.indexOf('id="' + order[i] + '"'));
-  }
-  assert.equal((html.match(/class="work-card"/g) || []).length, 6);
-  assert.equal((html.match(/<details class="case-study">/g) || []).length, 6);
-  assert.ok(!html.includes('<details open') && !html.includes('id="impact"') && !html.includes('id="resume"'));
+test('professional work has seven accessible disclosures in the eight-section portfolio', () => {
+  const html = renderDocument(data, template);
+  assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]),
+    ['home', 'expertise', 'work', 'experience', 'projects', 'skills', 'education', 'contact']);
+  assert.equal((html.match(/<details /g) || []).length, 7);
+  assert.equal((html.match(/<ol class="flow"/g) || []).length, examples(data).filter(x => x.flow).length);
   for (const item of examples(data)) {
-    assert.ok(html.includes('aria-labelledby="work-' + item.id + '-heading"'));
-    assert.ok(html.includes('<h3 id="work-' + item.id + '-heading">'));
-    assert.ok(html.includes('Read case study<span class="visually-hidden">: ' + escapeHtml(item.title)));
-  }
-  for (const label of ['Challenge', 'My contribution', 'Approach', 'Result']) {
-    assert.equal(html.split('<dt>' + label + '</dt>').length - 1, 6);
+    const id = 'work-' + item.id;
+    const body = html.split('<details id="' + id + '" class="case-study">')[1].split('</details>')[0];
+    assert.ok(body.includes('<summary aria-labelledby="' + id + '-title" aria-describedby="' + id + '-summary">'));
+    assert.ok(body.includes('id="' + id + '-title">' + escapeHtml(item.title)));
+    assert.ok(body.includes('id="' + id + '-summary">' + escapeHtml(item.summary)));
+    assert.ok(body.includes(escapeHtml(item.outcome)));
+    for (const entry of item.breakdown || []) {
+      assert.ok(body.includes('<dt>' + escapeHtml(entry.label) + '</dt><dd>' + escapeHtml(entry.text) + '</dd>'));
+    }
   }
 });
-
-
 
 test('resume PDF opens directly from navigation, hero, and compact contact links', () => {
   const html = renderDocument(data, template, 2026);
-  assert.equal(data.nav.find((item) => item.label === 'Resume').href, data.person.resume);
-  assert.ok(html.includes(`<a href="${data.person.resume}" target="_blank" rel="noopener noreferrer">Resume</a>`));
+  assert.equal(data.nav.find((item) => item.label === 'Résumé').href, data.person.resume);
+  assert.ok(html.includes(`<a href="${data.person.resume}" target="_blank" rel="noopener noreferrer">Résumé</a>`));
   const links = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => tag.includes(`href="${data.person.resume}"`));
   assert.equal(links.length, 3);
   for (const [tag] of links) assert.ok(tag.includes('target="_blank"') && tag.includes('noopener noreferrer'));
   const contact = html.match(/<section id="contact"[\s\S]*?<\/section>/)[0];
-  assert.equal((contact.match(/<a\b/g) || []).length, 3);
+  assert.equal((contact.match(/<a\b/g) || []).length, 4);
   assert.ok(contact.includes('LinkedIn') && contact.includes(data.person.email));
   assert.ok(!html.includes('<form') && !contact.includes('YouTube'));
   assert.deepEqual(Object.keys(data.links), ['linkedin','github']);
@@ -116,8 +122,8 @@ test('retired metrics, resume panels, and unrelated social links fail validation
     (copy) => { copy.impact = {items:[]}; },
     (copy) => { copy.resume = {headline:'Want the full picture?'}; },
     (copy) => { copy.links.youtube = 'https://www.youtube.com/@AsePlayer'; },
-    (copy) => { copy.nav.find((item) => item.label === 'Resume').href = '#resume'; },
-    (copy) => { copy.nav.find((item) => item.label === 'Resume').href = 'data/other.pdf'; },
+    (copy) => { copy.nav.find((item) => item.label === 'Résumé').href = '#resume'; },
+    (copy) => { copy.nav.find((item) => item.label === 'Résumé').href = 'data/other.pdf'; },
     (copy) => { examples(copy)[0].metric = 'missing'; },
     (copy) => { examples(copy)[0].metric = {}; }
   ];
@@ -128,7 +134,7 @@ test('retired metrics, resume panels, and unrelated social links fail validation
   }
 });
 
-test('case-study fields, featured selection, compact copy, and toolkits are validated', () => {
+test('case-study fields, workflows, compact copy, and tools are validated', () => {
   const edits = [
     copy => { examples(copy)[0].featured = false; },
     copy => { copy.selectedWork.items.at(-1).featured = true; },
@@ -143,7 +149,8 @@ test('case-study fields, featured selection, compact copy, and toolkits are vali
     copy => { examples(copy)[0].summary = 'A'.repeat(401); },
     copy => { examples(copy)[0].approach = 'A'.repeat(601); },
     copy => { examples(copy)[0].title = 'Magazine Circulation Automation'; },
-    copy => { copy.capabilities = {categories: []}; }
+    copy => { examples(copy)[0].breakdown = [{label: 'Membership'}]; },
+    copy => { examples(copy)[1].flow = ['Order', null]; }
   ];
   for (const edit of edits) {
     const copy = structuredClone(data);
@@ -154,72 +161,53 @@ test('case-study fields, featured selection, compact copy, and toolkits are vali
 
 
 
-test('alternate studies stay in the content model and out of rendered proof and structured data', () => {
-  const hidden = data.selectedWork.items.filter(item => !item.featured);
-  assert.deepEqual(hidden.map(item => item.id), ['historical-exhibitors', 'council-affiliations', 'operational-monitoring']);
-  const html = renderDocument(data, template, 2026);
-  for (const item of hidden) {
-    assert.ok(!html.includes('id="work-' + item.id + '"'));
-    assert.ok(!JSON.stringify(structuredData(html)).includes(item.title));
-  }
-  assert.ok(!/magazine circulation/i.test(JSON.stringify(data)));
-  assert.ok(!html.includes('class="example-scale"') && !html.includes('Selected impact'));
+test('source and markup omit metrics and unsupported technologies', () => {
+  const copy = JSON.stringify(data) + renderDocument(data, template);
+  assert.doesNotMatch(copy, /subscribers|\d+M\+ views|magazine circulation|Power BI|selected impact|class="example-scale"/i);
+  assert.ok(!copy.includes('id="impact"') && !copy.includes('id="resume"'));
+  const withMetrics = structuredClone(data);
+  withMetrics.projects.items[2].highlight = 'Subscribers';
+  assert.ok(validateContent(withMetrics, root).length);
 });
 
-test('How I Work stays a four-word sequence, with the QA foundation in experience', () => {
-  assert.deepEqual(data.hero.approach, ['Understand', 'Trace', 'Build', 'Validate']);
-  const html = renderDocument(data, template, 2026);
-  assert.ok(html.includes('<ol class="approach-sequence" aria-label="How I work">'));
-  assert.ok(html.includes(escapeHtml(data.experience.headline)));
-  assert.ok(!html.includes('hero-panel'));
-  assert.ok(!html.includes('process-steps'));
-  const copy = structuredClone(data);
-  copy.hero.approach.pop();
-  assert.ok(validateContent(copy, root).some((error) => error.includes('How I Work')));
-});
-
-test('the simplified hero shows employer context while preserving the actual structured title', () => {
-  const html = renderDocument(data,template,2026);
+test('professional identity, work and employer are consistent across page and metadata', () => {
+  const html = renderDocument(data, template);
   const hero = html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
-  assert.ok(hero.includes('Data Operations Coordinator · SEMA'));
-  assert.ok(hero.includes('Salesforce Certified Data 360 Consultant · B.S. Computer Science, Cum Laude'));
-  assert.ok(html.includes('class="credential-list"'));
-  assert.ok(!hero.includes('class="eyebrow"'));
-  assert.equal(structuredData(html)[0].jobTitle, 'Data Operations Coordinator');
-  const copy = structuredClone(data);
-  copy.person.currentEmployer = '<script>alert(1)</script>';
-  assert.ok(!renderDocument(copy,template,2026).includes('<script>alert(1)'));
-  delete copy.person.currentEmployer;
-  assert.ok(validateContent(copy,root).some((error) => error.includes('currentEmployer')));
+  assert.equal(data.person.title, 'Data Operations & Business Intelligence');
+  assert.ok(hero.includes(escapeHtml(data.person.title)));
+  assert.ok(data.seo.title.includes(data.person.title) && data.seo.image.alt.includes(data.person.title));
+  assert.ok(hero.includes('href="#work"') && hero.includes('mailto:' + data.person.email));
+  const person = structuredData(html)[0];
+  assert.equal(person.jobTitle, 'Data Operations Coordinator');
+  assert.equal(person.worksFor.name, data.person.currentEmployer);
 });
 
-test('skills and credentials use compact text groups without explanatory cards', () => {
-  const html = renderDocument(data, template, 2026);
-  assert.deepEqual(data.skills.groups.map((item) => item.title), ['Data','Business Systems','Automation','Data Operations']);
-  assert.ok(data.skills.groups.every(group => group.items.length <= 7));
-  assert.equal(data.experience.development.items.length, 4);
-  assert.deepEqual(data.experience.development.items.map((item) => item.title), [
-    'Salesforce Certified Data 360 Consultant','B.S. Computer Science, Cum Laude','Certified ScrumMaster (CSM)','Self-directed Salesforce learning'
-  ]);
-  assert.equal(data.experience.development.items[3].secondary, true);
-  assert.ok(html.includes('class="credential-secondary"'));
-  assert.ok(data.skills.groups[1].items.includes('Salesforce Data 360 — Certified'));
-  assert.ok(html.includes('September 2026'));
-  assert.ok(html.includes('Salesforce Certified Data 360 Consultant'));
-  assert.ok(html.includes('class="credential-list"'));
-  assert.ok(!html.includes('development-card'));
-  for (const item of data.experience.development.items) assert.equal(item.text, undefined);
-  const copy = structuredClone(data);
-  copy.skills.groups.push(copy.skills.groups[0]);
-  assert.ok(validateContent(copy, root).some((error) => error.includes('four compact groups')));
+test('expertise, skills, education, and credential links are validated', () => {
+  assert.deepEqual(data.skills.groups.map(group => group.title), ['Data & Analytics', 'Systems & Automation', 'Applied AI']);
+  assert.equal(data.expertise.items.length, 4);
+  assert.deepEqual(data.education.items.map(item => item.title),
+    ['Bachelor of Science in Computer Science', 'Salesforce Certified Data 360 Consultant']);
+  const html = renderDocument(data, template);
+  assert.ok(html.includes('Cum Laude') && html.includes(data.education.items[1].link.href));
+  for (const edit of [
+    copy => copy.expertise.items.pop(),
+    copy => { copy.expertise.items[0].icon = 'missing'; },
+    copy => copy.skills.groups.pop(),
+    copy => { copy.education.items[1].link.href = 'javascript:alert(1)'; },
+    copy => { copy.skills.groups[0].items = ['SQL', '']; }
+  ]) {
+    const copy = structuredClone(data);
+    edit(copy);
+    assert.ok(validateContent(copy, root).length);
+  }
 });
 
-test('only featured case-study anchors can be navigation and hero destinations', () => {
+test('only rendered case studies can be navigation and hero destinations', () => {
   const copy = structuredClone(data);
   copy.nav[0].href = '#work-' + examples(copy)[0].id;
   copy.hero.actions[0].href = '#work-' + examples(copy)[1].id;
   assert.deepEqual(validateContent(copy, root), []);
-  copy.nav[0].href = '#work-' + copy.selectedWork.items.find(item => !item.featured).id;
+  copy.nav[0].href = '#work-missing';
   assert.ok(validateContent(copy, root).some(error => error.includes('Navigation target')));
 });
 
@@ -230,7 +218,7 @@ test('public identity stays aligned with Data Operations Coordinator and avoids 
   for (const edit of [
     (copy) => { copy.person.title = 'Data Analyst'; },
     (copy) => { copy.seo.description = 'Ryan is a data and operations analyst.'; },
-    ...['Solutions Architect', 'Data Architect', 'Salesforce Architect', 'Business Systems Analyst', 'expert', 'thought leader', 'enterprise leader'].map((title) =>
+    ...['Solutions Architect', 'Senior Analyst', 'Data Engineer', 'Data Architect', 'Salesforce Architect', 'Business Systems Analyst', 'expert', 'thought leader', 'enterprise leader'].map((title) =>
       (copy) => { copy.hero.subheadline = `Ryan is a ${title}.`; }),
     (copy) => { copy.person.currentRole = copy.seo.jobTitle = 'Data Architect'; },
     (copy) => { copy.experience.items[0].role = 'Platform Manager'; },
@@ -242,7 +230,7 @@ test('public identity stays aligned with Data Operations Coordinator and avoids 
   }
 });
 
-test('featured case-study structured data stay linked to Person and escape text', () => {
+test('case-study structured data stay linked to Person and escape text', () => {
   const copy = structuredClone(data);
   examples(copy)[0].summary = 'Example </script><script>alert(1)</script>';
   examples(copy)[0].challenge = '<img src=x onerror=alert(1)>';
@@ -274,6 +262,8 @@ test('optional share image validates its asset and renders absolute social metad
     copy.person.resume = '';
     copy.nav = copy.nav.filter((item) => item.href.startsWith('#'));
     copy.hero.actions = copy.hero.actions.filter((item) => item.href.startsWith('#'));
+    delete copy.projects;
+    copy.nav = copy.nav.filter(item => item.href !== '#projects');
     copy.seo.image = {path:asset,alt:'Ryan & his work'};
     assert.deepEqual(validateContent(copy, fixtureRoot), []);
     const html = renderDocument(copy, template, 2026);
@@ -311,25 +301,28 @@ test('the production share PNG exists, matches its dimensions, and ships correct
   assert.ok(validateContent(copy,root).some((error) => error.includes('positive integers')));
 });
 
-test('Selected Work and Independent Projects preserve distinct framing, optional types, safe copy, and useful links', () => {
-  const html = renderDocument(data, template, 2026);
-  const work = html.match(/<section id="work"[\s\S]*?(?=<section id="experience")/)[0];
-  const projects = html.match(/<section id="projects"[\s\S]*?(?=<section id="education")/)[0];
-  assert.ok(work.includes('Selected Professional Work') && work.includes(data.selectedWork.intro));
-  assert.ok(projects.includes('Independent Projects') && projects.includes(data.projects.intro));
-  assert.equal((projects.match(/class="project-card"/g) || []).length, 3);
-  assert.ok(projects.includes('Creator Project') && projects.includes('Web App'));
-  assert.ok(projects.includes('59.9K subscribers') && projects.includes('31.6M+ views'));
-  assert.ok(!/fictional|open-now|project-portfolio-heading/.test(projects));
-  assert.ok(!work.includes('Back-Fixer-Upper') && !work.includes('So What We Eating?'));
-  const copy = structuredClone(data);
-  delete copy.projects.items[0].type;
-  delete copy.projects.items[2].highlight;
-  assert.deepEqual(validateContent(copy, root), []);
-  copy.projects.items[0].summary = '<script>untrusted()</script>';
-  copy.projects.items[2].highlight = '<img src=x onerror=bad()>';
-  const escaped = renderDocument(copy, template, 2026);
-  assert.ok(!escaped.includes('<script>untrusted()') && !escaped.includes('<img src=x'));
-  copy.projects.items[0].type = 'Invalid category';
-  assert.ok(validateContent(copy, root).some(message => message.includes('.type')));
+test('project links and local previews stay separate from professional work', () => {
+  const html = renderDocument(data, template);
+  const work = html.match(/<section id="work"[\s\S]*?<\/section>/)[0];
+  const projects = html.match(/<section id="projects"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual(data.projects.items.map(item => item.id), ['stretch-finder', 'what-we-eating', 'aseplayer']);
+  for (const item of data.projects.items) {
+    assert.ok(!work.includes(item.title));
+    assert.ok(projects.includes(escapeHtml(item.title)) && projects.includes(escapeHtml(item.summary)));
+    assert.ok(projects.includes('src="' + item.preview + '"') && projects.includes('href="' + item.href + '"'));
+    if (item.href.startsWith('/')) {
+      const app = fs.readFileSync(path.join(root, item.href, 'index.html'), 'utf8');
+      assert.ok(app.includes('../../#projects'));
+    } else assert.ok(projects.includes('href="' + item.href + '" target="_blank" rel="noopener noreferrer"'));
+  }
+  for (const edit of [
+    project => { project.preview = 'assets/../example.png'; },
+    project => { project.preview = 'assets/missing.png'; },
+    project => { project.href = '/projects/../'; },
+    project => { project.href = 'javascript:alert(1)'; }
+  ]) {
+    const copy = structuredClone(data);
+    edit(copy.projects.items[0]);
+    assert.ok(validateContent(copy, root).length);
+  }
 });

@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Ryan Scott — Data Operations &amp; Business Systems</title>
-  <desc id="description">SQL, Salesforce, automation, and data quality. ryanscott.org.</desc>
-  <rect width="1200" height="630" fill="#14213d"/>
-  <rect x="80" y="100" width="72" height="8" rx="4" fill="#8ce4d8"/>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="80" y="265" fill="#ffffff" font-size="88" font-weight="750" letter-spacing="-3">Ryan Scott</text>
-    <text x="80" y="350" fill="#8ce4d8" font-size="42" font-weight="600">Data Operations &amp; Business Systems</text>
-    <text x="80" y="421" fill="#edf2f7" font-size="27">SQL · Salesforce · Automation · Data Quality</text>
-    <text x="80" y="548" fill="#b4bfce" font-size="23">ryanscott.org</text>
+  <title id="title">Ryan Scott — Data Operations &amp; Business Intelligence</title>
+  <desc id="description">Layered data and reporting illustration. ryanscott.org.</desc>
+  <rect width="1200" height="630" fill="#fafbf9"/>
+  <rect x="78" y="70" width="60" height="60" rx="12" fill="#112739"/>
+  <g font-family="Georgia, serif">
+    <text x="108" y="111" fill="white" font-size="30" text-anchor="middle" letter-spacing="-1.5">RS</text>
+    <text x="72" y="284" fill="#122337" font-size="114" letter-spacing="-5">Ryan Scott</text>
   </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="78" y="365" fill="#076e67" font-size="45" font-weight="600" letter-spacing="-1.2">Data Operations &amp;</text>
+    <text x="78" y="420" fill="#076e67" font-size="45" font-weight="600" letter-spacing="-1.2">Business Intelligence</text>
+    <text x="78" y="550" fill="#435263" font-size="30">ryanscott.org</text>
+  </g>
+  <image href="data-layers.svg" x="570" y="59" width="630" height="512"/>
 </svg>

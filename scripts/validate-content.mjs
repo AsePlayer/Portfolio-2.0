@@ -59,7 +59,9 @@ export function validateContent(data, root) {
   });
   fields(data.experience, 'experience', ['headline']);
   array(data.experience?.items, 'experience.items').forEach((item, i) => {
-    fields(item, `experience.items[${i}]`, ['date', 'organization', 'role', 'text']);
+    fields(item, `experience.items[${i}]`, ['date', 'organization', 'role']);
+    strings(item?.responsibilities, `experience.items[${i}].responsibilities`);
+    if (item?.type !== undefined) text(item.type, `experience.items[${i}].type`);
     if (item?.note !== undefined) text(item.note, `experience.items[${i}].note`);
   });
   if (data.experience?.items?.[0]?.role !== data.person?.currentRole) fail('The current experience role must match person.currentRole.');

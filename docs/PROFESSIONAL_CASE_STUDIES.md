@@ -5,7 +5,7 @@ Edit `selectedWork.items` in `data/site.json`. Each item appears in the page and
 | Case | Stable fragment | What to preserve |
 | --- | --- | --- |
 | Executive Reporting & Financial Analysis | `#work-ar-aging-reporting` | Explain the reporting date, invoice grouping, and membership comparisons. |
-| Financial Process Integrity | `#work-payment-reminders` | Describe the pre-send pause, joint review, and order-level payment links. |
+| Financial Process Integrity | `#work-payment-reminders` | Focus on joint validation before deployment and the order-level review process. |
 | Enterprise Data Integration & Automation | `#work-marketing-audience-automation` | Credit the upstream CRM extraction to the colleague who built it. Ryan’s implementation begins at file arrival. |
 | Data Quality & Governance | `#work-operational-monitoring` | Separate reusable audits from the email eligibility controls. |
 | CRM Modernization & Data Reconciliation | `#work-legacy-crm-migration` | Describe mapping, imports, exception handling, and validation within a larger migration. |
@@ -15,7 +15,7 @@ Edit `selectedWork.items` in `data/site.json`. Each item appears in the page and
 ## Fields
 
 - `id` is a unique lowercase identifier. It becomes part of the fragment and social metadata references.
-- `category`, `title`, and `summary` form the visible index. Each summary should introduce a business question or concrete situation.
+- `category`, `title`, and `summary` form the visible index. Lead with the contribution and why it mattered to the team.
 - `challenge`, `approach`, and `outcome` explain what mattered, how Ryan contributed, and what changed.
 - `technologies` lists the relevant tools and methods.
 - Optional `flow` is an ordered array of short steps for a process diagram. Optional `breakdown` is an array of objects with `label` and `text` for related analyses or controls.

@@ -172,11 +172,13 @@ function selectedWorkSection({headline, items}) {
 function experienceSection({headline, items}) {
   return section('experience', headline, `<ol class="experience-list">
     ${items.map(item => `<li>
-      <p class="dates">${item.date}</p>
+      <p class="dates">${item.date}${item.type ? `<span class="employment-type">${item.type}</span>` : ''}</p>
       <div>
         <h3>${item.role}</h3>
         <p class="employer">${item.organization}</p>
-        <p>${item.text}</p>
+        <ul class="responsibilities">
+          ${item.responsibilities.map(text => `<li>${text}</li>`).join('')}
+        </ul>
         ${item.note ? `<p class="note">${item.note}</p>` : ''}
       </div>
     </li>`).join('')}

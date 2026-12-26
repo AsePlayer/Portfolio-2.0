@@ -32,7 +32,7 @@ The build updates the tracked root `index.html` and creates an ignored `dist/` d
 
 - Keep section IDs stable so bookmarks and the apps’ return links continue working.
 - Edit the four areas in `expertise.items`. Each uses an icon key, title, and description. The seven case studies live in `selectedWork.items`. See the [case study guide](docs/PROFESSIONAL_CASE_STUDIES.md).
-- Each entry in `experience.items` has a date range, job title, organization, text, and optional note. The first role must match `person.currentRole` and `seo.jobTitle`.
+- Each entry in `experience.items` has a date range, job title, organization, and a list of `responsibilities`. Use `type` for the employment arrangement and `note` for additional context. The first role must match `person.currentRole` and `seo.jobTitle`.
 - Edit `skills.groups` to update the three capability lists. Use `education.items` for the degree and certification. The Salesforce link points to a public Trailblazer profile.
 - See [PROJECTS.md](PROJECTS.md) for project links, preview assets, and app updates.
 - The browser receives complete HTML and does not load the source JSON. Navigation, case studies, email, and résumé remain usable without JavaScript. With JavaScript, manual theme preferences persist locally.

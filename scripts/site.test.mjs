@@ -66,11 +66,24 @@ test('broken anchors, unsafe URLs, public phone numbers, and résumé traversal 
 test('experience distinguishes independent work and the earlier volunteer period', () => {
   const html = renderDocument(data, template);
   for (const item of data.experience.items) {
-    for (const value of [item.role, item.organization, item.date, item.text]) assert.ok(html.includes(escapeHtml(value)));
+    for (const value of [item.role, item.organization, item.date]) assert.ok(html.includes(escapeHtml(value)));
+    for (const entry of item.responsibilities) assert.ok(html.includes(`<li>${escapeHtml(entry)}</li>`));
   }
-  assert.match(data.experience.items[1].text, /independent developer/);
-  assert.match(data.experience.items[2].note, /volunteered .*2015 to 2017/);
+  assert.equal(data.experience.items[1].type, 'Independent Development');
+  assert.ok(html.includes(data.experience.items[1].type));
+  assert.match(data.experience.items[2].note, /volunteered .*2015 to 2017/i);
   assert.ok(html.includes(data.experience.items[2].note));
+});
+
+test('employment details require substantive entries and render as plain text', () => {
+  const copy = structuredClone(data);
+  const role = copy.experience.items[0];
+  for (const value of [undefined, [], 'Reporting', ['']]) {
+    role.responsibilities = value;
+    assert.ok(validateContent(copy, root).some(error => error.includes('responsibilities')));
+  }
+  role.responsibilities = ['<b>Reports</b>'];
+  assert.ok(renderDocument(copy, template).includes('<li>&lt;b&gt;Reports&lt;/b&gt;</li>'));
 });
 
 test('a missing optional résumé or profile leaves no empty links', () => {

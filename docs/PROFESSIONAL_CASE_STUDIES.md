@@ -4,9 +4,9 @@ Edit `selectedWork.items` in `data/site.json`. Each item appears in the page and
 
 | Case | Stable fragment | What to preserve |
 | --- | --- | --- |
-| Executive Reporting & Financial Analysis | `#work-ar-aging-reporting` | Explain the reporting date, invoice grouping, and membership comparisons. |
+| Executive Reporting & Financial Analysis | `#work-ar-aging-reporting` | Connect the reporting requirements to reconciliation, historical balances, and automated preparation. |
 | Financial Process Integrity | `#work-payment-reminders` | Focus on joint validation before deployment and the order-level review process. |
-| Enterprise Data Integration & Automation | `#work-marketing-audience-automation` | Credit the upstream CRM extraction to the colleague who built it. Ryan’s implementation begins at file arrival. |
+| Enterprise Data Integration & Automation | `#work-marketing-audience-automation` | Credit the team responsible for CRM exports. Ryan’s implementation begins at file arrival. |
 | Data Quality & Governance | `#work-operational-monitoring` | Separate reusable audits from the email eligibility controls. |
 | CRM Modernization & Data Reconciliation | `#work-legacy-crm-migration` | Describe mapping, imports, exception handling, and validation within a larger migration. |
 | Sales Intelligence & Workflow Improvement | `#work-weekly-sales-leads` | Focus on report preparation and context for follow-up. |
@@ -15,10 +15,9 @@ Edit `selectedWork.items` in `data/site.json`. Each item appears in the page and
 ## Fields
 
 - `id` is a unique lowercase identifier. It becomes part of the fragment and social metadata references.
-- `category`, `title`, and `summary` form the visible index. Lead with the contribution and why it mattered to the team.
-- `challenge`, `approach`, and `outcome` explain what mattered, how Ryan contributed, and what changed.
-- `technologies` lists the relevant tools and methods.
-- Optional `flow` is an ordered array of short steps for a process diagram. Optional `breakdown` is an array of objects with `label` and `text` for related analyses or controls.
+- `category` and `title` form the visible index.
+- `paragraphs` contains the complete story in reading order. Explain the business need, Ryan’s contribution, and what changed. The same paragraphs supply the structured data.
+- `technologies` lists the capabilities shown alongside the story on desktop and below it on mobile.
 
 Each entry renders as native HTML `details`. Test links directly and check Enter and Space with keyboard focus on the summary. The older membership link now opens the financial reporting case, and the retired booth-selection link leads to the work index.
 

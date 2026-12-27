@@ -78,21 +78,17 @@ export function validateContent(data, root) {
   const workIds = new Set();
   array(data.selectedWork?.items, 'selectedWork.items').forEach((item, i) => {
     const label = `selectedWork.items[${i}]`;
-    fields(item, label, ['id', 'title', 'category', 'summary', 'challenge', 'approach', 'outcome']);
+    fields(item, label, ['id', 'title', 'category']);
     identifier(item?.id, `${label}.id`);
     if (workIds.has(item?.id)) fail(`Duplicate professional work identifier: ${item?.id}`);
     workIds.add(item?.id);
-    if (item?.breakdown !== undefined) {
-      array(item.breakdown, `${label}.breakdown`).forEach((entry, j) => {
-        fields(entry, `${label}.breakdown[${j}]`, ['label', 'text']);
-      });
-    }
-    if (item?.flow !== undefined) strings(item.flow, `${label}.flow`);
+    const paragraphs = array(item?.paragraphs, `${label}.paragraphs`);
+    paragraphs.forEach((paragraph, j) => {
+      text(paragraph, `${label}.paragraphs[${j}]`);
+      if (paragraph?.length > 600) fail(`${label}.paragraphs[${j}] must stay concise.`);
+    });
     if (item?.featured !== undefined) fail(`${label}: every entry is public. Remove draft cases from this file.`);
     if (/magazine|circulation/i.test(`${item?.id} ${item?.title}`)) fail('Magazine Circulation must not appear as a case study.');
-    for (const field of ['summary', 'challenge', 'approach', 'outcome']) {
-      if (typeof item?.[field] === 'string' && item[field].length > (field === 'summary' ? 400 : 600)) fail(`${label}.${field} must stay concise.`);
-    }
     strings(item?.technologies, `${label}.technologies`);
     if (Array.isArray(item?.technologies) && item.technologies.length > 6) fail(`${label}.technologies must contain at most six tools or methods.`);
     for (const field of ['metric', 'impact', 'details']) {

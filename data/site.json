@@ -30,7 +30,7 @@
     ]
   },
   "expertise": {
-    "headline": "Areas of expertise",
+    "headline": "Areas of Expertise",
     "items": [
       {
         "icon": "chart",
@@ -55,107 +55,88 @@
     ]
   },
   "selectedWork": {
-    "headline": "Selected professional work",
+    "headline": "Selected Professional Work",
     "items": [
       {
         "id": "ar-aging-reporting",
         "title": "Executive Reporting & Financial Analysis",
         "category": "Reporting",
-        "summary": "Developed and validated revenue, membership, and financial reports for executives and operations teams across SEMA and PRI.",
-        "challenge": "Comparisons across reporting periods depended on which memberships were active, which charges applied, and what remained outstanding at month-end.",
-        "approach": "I translated those requirements into relational reporting models in Salesforce and reconciled the results with individual transactions and membership records.",
-        "breakdown": [
-          {
-            "label": "Receivables",
-            "text": "Used historical snapshots to reconstruct month-end balances and grouped charges by invoice to check for double counting."
-          },
-          {
-            "label": "Cancellations",
-            "text": "Reconciled charges and refunds against order balances to verify the financial impact of cancellations."
-          },
-          {
-            "label": "Membership",
-            "text": "Aligned reporting dates and accounted for overlapping membership terms when calculating gains and losses."
-          }
+        "paragraphs": [
+          "Leadership across SEMA and PRI requires accurate revenue, membership, and financial reporting to understand organizational performance. Many of these requests involve complex business rules that cannot be addressed through standard reporting alone.",
+          "I developed custom Salesforce reporting solutions, reconciled financial and membership records, and automated recurring reporting logic to accurately represent historical balances, transactions, and membership activity. These improvements provide leadership and operational teams with more reliable information while reducing manual report preparation."
         ],
-        "outcome": "Accounting can review the previous month’s receivables without resetting the reporting date. Membership teams can trace exceptions separately from the reported totals.",
-        "technologies": ["Salesforce", "Nimble AMS", "Excel", "Financial reconciliation"]
+        "technologies": ["Executive Reporting", "Salesforce", "Financial Analysis", "Business Intelligence"]
       },
       {
         "id": "payment-reminders",
         "title": "Financial Process Integrity",
         "category": "Quality assurance",
-        "summary": "Identified discrepancies in a financial communication workflow before deployment and worked with stakeholders to validate and simplify the process.",
-        "challenge": "Finance and Marketing needed to confirm that each payment reminder matched the intended recipient and order.",
-        "approach": "I reorganized the review file around individual orders and their payment links. Together, we checked the revised recipient list against the corresponding orders before release.",
-        "outcome": "Reviewers could verify or exclude a specific order in one place, even when it included several line items.",
-        "technologies": ["Salesforce", "Audience validation", "Workflow design"]
+        "paragraphs": [
+          "During the preparation of a payment-reminder campaign, I identified discrepancies between the intended audience and the underlying financial records before the communication was deployed.",
+          "My findings prompted a pause in the campaign while I worked with Finance and Marketing to validate the recipients and rebuild the workflow. I reorganized the process around individual orders and their corresponding payment links, making it easier to review and exclude specific transactions.",
+          "The redesigned workflow addressed the identified discrepancies and provided a more reliable process for reviewing future communications."
+        ],
+        "technologies": ["Business Process Analysis", "Quality Assurance", "Salesforce", "Financial Reconciliation"]
       },
       {
         "id": "marketing-audience-automation",
         "title": "Enterprise Data Integration & Automation",
         "category": "Integration",
-        "summary": "Built recurring workflows that turn CRM exports into current audience segments and reporting data, reducing manual preparation.",
-        "challenge": "Marketing needed audience segments that reflected recent registrations and changes in membership.",
-        "approach": "Working with the colleague who built the Salesforce export, I developed the integration from file delivery onward. I validated field mappings in iPost and compared registration times with scheduled refreshes to determine which segments needed more frequent updates.",
-        "flow": ["CRM export via FTP", "File ingestion & mapping", "Scheduled SQL transformations", "Audience segments"],
-        "outcome": "Marketing can exclude recent registrants sooner without rebuilding lists by hand. I also used Power Automate to process recurring files for sales reports.",
-        "technologies": ["Salesforce", "FTP", "SQL", "iPost", "Power Automate"]
+        "paragraphs": [
+          "Following a CRM transition, recurring marketing operations depended on data being transferred, transformed, and refreshed across multiple systems. Manual preparation and refresh dependencies made these workflows harder to maintain and keep current.",
+          "I developed the downstream integration processes using FTP ingestion, field mapping, scheduled SQL transformations, and data validation. Working alongside the team responsible for CRM exports, I established reusable processes that automatically prepare and refresh data for operational use.",
+          "These improvements reduced recurring manual preparation and allowed marketing audiences to reflect changes in business activity sooner."
+        ],
+        "technologies": ["SQL", "ETL", "FTP", "Salesforce", "Data Integration", "iPost"]
       },
       {
         "id": "operational-monitoring",
         "title": "Data Quality & Governance",
         "category": "Data quality",
-        "summary": "Designed a reusable SQL audit framework and centralized email suppression rules to flag data inconsistencies and standardize audience eligibility.",
-        "challenge": "Teams needed to distinguish isolated exceptions from recurring issues and apply the same eligibility rules across audiences.",
-        "approach": "For example, I designed a reachability check that counts each organization once, accounting for multiple contacts and overlapping email exclusions.",
-        "breakdown": [
-          {
-            "label": "SQL audits",
-            "text": "Repeatable checks flag duplicates and missing or inconsistent relationships. Historical logs show when issues recur, and severity levels help staff prioritize review."
-          },
-          {
-            "label": "Email suppression",
-            "text": "A shared framework applies consent and exclusion rules consistently across audiences, giving teams one place to maintain those rules."
-          }
+        "paragraphs": [
+          "Recurring data quality issues and independently maintained audience rules created a need for more consistent validation and governance.",
+          "I designed a reusable SQL audit framework that identifies data inconsistencies, records historical findings, and classifies issues by severity. I also developed a centralized email suppression framework to standardize consent, eligibility, and exclusion rules across marketing workflows.",
+          "Rather than relying exclusively on individual cleanup requests, these solutions provide repeatable mechanisms for identifying problems, prioritizing corrective action, and maintaining consistent business rules."
         ],
-        "outcome": "Teams can trace exceptions across imports, prioritize follow-up, and apply the same eligibility checks before each campaign.",
-        "technologies": ["SQL", "iPost", "Exception reporting", "Data governance"]
+        "technologies": ["SQL", "Data Governance", "Data Quality", "Exception Reporting"]
       },
       {
         "id": "legacy-crm-migration",
         "title": "CRM Modernization & Data Reconciliation",
         "category": "Business systems",
-        "summary": "Supported CRM modernization by mapping historical records, validating affiliations, and rebuilding legacy reports for Salesforce and Nimble AMS.",
-        "challenge": "The move from NetForum changed account identifiers. Reporting still needed to connect companies to past events and distinguish current affiliations from earlier ones.",
-        "approach": "I mapped legacy identifiers to current accounts, transformed rosters into individual membership relationships, and checked affiliation dates. After testing a sample, I ran bulk imports, remapped exceptions from merged accounts, and reconciled the results with the source records.",
-        "outcome": "The rebuilt reports use current account relationships while retaining historical participation for analysis and audience selection.",
-        "technologies": ["NetForum", "Salesforce", "Nimble AMS", "Excel", "Data migration"]
+        "paragraphs": [
+          "An enterprise CRM migration introduced changes to record identifiers, data relationships, and reporting structures. Historical business activity still needed to remain accessible and accurately connected to current records.",
+          "I reconciled legacy and current CRM data, developed mappings to preserve historical relationships, transformed membership and affiliation records, and validated bulk imports. I also modernized legacy reporting workflows to accommodate the new system's data model.",
+          "This work helped preserve continuity across reporting, marketing, membership, and sales operations throughout the transition."
+        ],
+        "technologies": ["Salesforce", "Nimble AMS", "NetForum", "Data Migration", "Relational Data Modeling"]
       },
       {
         "id": "weekly-sales-leads",
         "title": "Sales Intelligence & Workflow Improvement",
         "category": "Sales operations",
-        "summary": "Redesigned weekly sales lead reports to combine customer engagement, event history, and CRM account details while automating recurring preparation steps.",
-        "challenge": "Sales representatives supporting the SEMA and PRI shows needed to distinguish returning exhibitors from new prospects before following up.",
-        "approach": "I matched campaign activity to Salesforce accounts and added participation history, assigned representatives, and direct account links. Scheduled FTP delivery and Power Automate reduced the manual work of assembling each report.",
-        "outcome": "Representatives can review recent engagement in the context of a company’s past participation and open the account directly from the report.",
-        "technologies": ["Salesforce", "Excel", "FTP", "Power Automate"]
+        "paragraphs": [
+          "Sales representatives needed to identify prospective and returning exhibitors using information distributed across CRM records, historical event participation, and marketing engagement.",
+          "I redesigned the recurring lead reports to bring these sources together, providing relevant customer history, recent engagement, assigned representatives, and direct access to Salesforce accounts. I also streamlined recurring report preparation through FTP and Power Automate.",
+          "The resulting workflow gives Sales more useful context for customer follow-up while reducing the manual effort required to prepare recurring reports."
+        ],
+        "technologies": ["Salesforce", "SQL", "Excel", "Power Automate", "Sales Intelligence"]
       },
       {
         "id": "sql-assistant",
         "title": "Domain-Specific AI Technical Assistant",
         "category": "Applied AI",
-        "summary": "Developed a custom AI assistant that uses documented, tested SQL patterns to support development in a restricted database environment.",
-        "challenge": "The platform supported a subset of MySQL. I needed a reliable way to check which query patterns would work before using them in recurring workflows.",
-        "approach": "I tested query patterns, then wrote and maintained a reference covering platform constraints and compatible alternatives. I incorporated it into the assistant and refined the instructions as I encountered new cases.",
-        "outcome": "I used the assistant to draft compatible queries and troubleshoot errors, then reviewed and validated the generated SQL in the target environment before use.",
-        "technologies": ["SQL", "Technical documentation", "Custom AI assistants", "Prompt design"]
+        "paragraphs": [
+          "Developing SQL within iPost's restricted MySQL environment required specialized knowledge of supported syntax and platform-specific limitations that were not consistently addressed in available documentation.",
+          "I documented tested SQL patterns, compatible alternatives, and technical constraints in a specialized reference. I then incorporated that knowledge into a custom AI assistant designed to generate compatible SQL and assist with technical troubleshooting.",
+          "The assistant has become a reusable development resource in my own workflow, reducing reliance on trial and error while allowing me to develop and troubleshoot queries more efficiently. Generated code is reviewed and validated before use."
+        ],
+        "technologies": ["Applied AI", "SQL", "Custom AI Assistants", "Technical Documentation"]
       }
     ]
   },
   "experience": {
-    "headline": "Professional experience",
+    "headline": "Professional Experience",
     "items": [
       {
         "date": "June 2025 – Present",
@@ -193,12 +174,12 @@
     ]
   },
   "projects": {
-    "headline": "Independent projects",
+    "headline": "Independent Projects",
     "items": [
       {
         "id": "stretch-finder",
         "title": "Back-Fixer-Upper",
-        "summary": "I designed a body map so you can find videos without knowing the name of a stretch. Choose an area, save useful videos, and keep your history on your device.",
+        "summary": "An interactive exercise discovery application that allows users to find relevant stretching videos by selecting areas of the body. Designed to simplify exercise discovery without requiring users to know specific exercise names, with locally stored favorites and viewing history.",
         "technologies": ["JavaScript", "IndexedDB", "GitHub Actions"],
         "href": "/projects/stretch-finder/",
         "preview": "assets/stretch-finder.png",
@@ -207,7 +188,7 @@
       {
         "id": "what-we-eating",
         "title": "So What We Eating?",
-        "summary": "A restaurant picker that suggests an entire order. I built it to work backward from a group’s budget and party size, using nearby menus and listed prices.",
+        "summary": "A restaurant and meal recommendation application that works backward from a group's budget and party size. Uses nearby restaurant menus and listed prices to recommend a complete order rather than simply suggesting places to eat.",
         "technologies": ["TypeScript", "Vite", "PWA"],
         "href": "/projects/what-we-eating/",
         "preview": "assets/what-we-eating.png",
@@ -216,7 +197,7 @@
       {
         "id": "aseplayer",
         "title": "AsePlayer",
-        "summary": "My gaming channel is a long-running experiment in video production. I use viewer feedback and search behavior to choose topics, edit videos, and refine how I present them.",
+        "summary": "An independently developed gaming content channel focused on video production, audience engagement, and content discovery. Uses viewer feedback and search behavior to inform content selection and presentation.",
         "technologies": ["Video editing", "SEO", "Community building"],
         "href": "https://www.youtube.com/channel/UCSFw0TyBxyYj2CvZOsq9RCQ",
         "preview": "assets/aseplayer.svg",
@@ -225,7 +206,7 @@
     ]
   },
   "skills": {
-    "headline": "Technical capabilities",
+    "headline": "Technical Capabilities",
     "groups": [
       {
         "title": "Data & Analytics",
@@ -242,7 +223,7 @@
     ]
   },
   "education": {
-    "headline": "Education & certifications",
+    "headline": "Education & Certifications",
     "items": [
       {
         "title": "Bachelor of Science in Computer Science",
@@ -260,7 +241,7 @@
     ]
   },
   "contact": {
-    "headline": "Contact & résumé",
+    "headline": "Contact & Résumé",
     "text": "For questions about my work or to connect professionally, reach out by email or LinkedIn."
   },
   "seo": {

@@ -12,7 +12,11 @@ The portfolio is the home page and project launcher. Each app keeps its own sour
 | Food-decision app screens, menus, recommendations, or storage | **Portfolio 2.0** → `So-What-We-Eating-Web/` |
 | Generated food-decision app | **Portfolio 2.0** → `projects/what-we-eating/` — regenerate with the food app's `portfolio:sync` |
 
-The two app previews in `assets/` are 900 × 520 screenshots of the local interfaces before entering any personal data. Refresh them after interface changes. AsePlayer uses an original video editing illustration and links to the channel.
+The two app previews in `assets/` are 1920 × 1440 screenshots captured from the local interfaces at double resolution. Keep all three previews at 4:3 and check them on desktop and mobile after interface changes.
+
+- For Back-Fixer-Upper, select the lower back, search for “golf swing”, and collapse the body-area list. Frame the entire map, search controls, and a complete matching video.
+- For So What We Eating?, show the branding and the full form through the Feed Me button. The preview uses $50 for two people and leaves the location blank.
+- AsePlayer uses the original video editing illustration and links to the channel.
 
 ## Update the stretch finder
 

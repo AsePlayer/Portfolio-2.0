@@ -30,7 +30,7 @@ export function renderDocument(data, template, year = new Date().getUTCFullYear(
     itemListElement: data.selectedWork.items.map((item, index) => ({
       '@type': 'ListItem', position: index + 1,
       item: {
-        '@type': 'CreativeWork', name: item.title, abstract: item.summary,
+        '@type': 'CreativeWork', name: item.title, text: item.paragraphs.join('\n\n'),
         url: `${data.seo.url}#work-${item.id}`,
         author: {'@id': `${data.seo.url}#person`}
       }
@@ -142,26 +142,17 @@ function expertiseSection({headline, items}) {
 function selectedWorkSection({headline, items}) {
   return section('work', headline, `<div class="studies">
     ${items.map(study => `<details id="work-${study.id}" class="case-study">
-      <summary aria-labelledby="work-${study.id}-title" aria-describedby="work-${study.id}-summary">
+      <summary aria-labelledby="work-${study.id}-title">
         <span class="category">${study.category}</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-${study.id}-title">${study.title}</span>
-          <span id="work-${study.id}-summary">${study.summary}</span>
-        </span>
+        <span class="case-title" id="work-${study.id}-title">${study.title}</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>${study.challenge}</p>
-          <p>${study.approach}</p>
-          ${study.breakdown ? `<dl class="breakdown">
-            ${study.breakdown.map(entry => `<div><dt>${entry.label}</dt><dd>${entry.text}</dd></div>`).join('')}
-          </dl>` : ''}
-          ${study.flow ? `<ol class="flow" aria-label="Workflow">${study.flow.map(step => `<li>${step}</li>`).join('')}</ol>` : ''}
-          <p class="outcome">${study.outcome}</p>
+          ${study.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('\n          ')}
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
+          <h3>Capabilities</h3>
           <ul>${study.technologies.map(item => `<li>${item}</li>`).join('')}</ul>
         </div>
       </div>
@@ -190,7 +181,7 @@ function projectsSection(projects) {
   return section('projects', projects.headline, `<ul class="project-list">
     ${projects.items.map(project => `<li>
       <a href="${project.href}"${newTabAttributes(project.href)} aria-labelledby="project-${project.id}-action project-${project.id}">
-        ${project.preview ? `<img src="${project.preview}" alt="" width="900" height="520" loading="lazy">` : ''}
+        ${project.preview ? `<img src="${project.preview}" alt="" width="1920" height="1440" loading="lazy">` : ''}
         <h3 id="project-${project.id}">${project.title}</h3>
         <p>${project.summary}</p>
         <p class="project-tools">${project.technologies.join(' · ')}</p>

@@ -80,7 +80,7 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Selected Professional work",
+  "name": "Selected Professional Work",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -88,7 +88,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Executive Reporting & Financial Analysis",
-        "abstract": "Developed and validated revenue, membership, and financial reports for executives and operations teams across SEMA and PRI.",
+        "text": "Leadership across SEMA and PRI requires accurate revenue, membership, and financial reporting to understand organizational performance. Many of these requests involve complex business rules that cannot be addressed through standard reporting alone.\n\nI developed custom Salesforce reporting solutions, reconciled financial and membership records, and automated recurring reporting logic to accurately represent historical balances, transactions, and membership activity. These improvements provide leadership and operational teams with more reliable information while reducing manual report preparation.",
         "url": "https://ryanscott.org/#work-ar-aging-reporting",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -101,7 +101,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Financial Process Integrity",
-        "abstract": "Identified discrepancies in a financial communication workflow before deployment and worked with stakeholders to validate and simplify the process.",
+        "text": "During the preparation of a payment-reminder campaign, I identified discrepancies between the intended audience and the underlying financial records before the communication was deployed.\n\nMy findings prompted a pause in the campaign while I worked with Finance and Marketing to validate the recipients and rebuild the workflow. I reorganized the process around individual orders and their corresponding payment links, making it easier to review and exclude specific transactions.\n\nThe redesigned workflow addressed the identified discrepancies and provided a more reliable process for reviewing future communications.",
         "url": "https://ryanscott.org/#work-payment-reminders",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -114,7 +114,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Enterprise Data Integration & Automation",
-        "abstract": "Built recurring workflows that turn CRM exports into current audience segments and reporting data, reducing manual preparation.",
+        "text": "Following a CRM transition, recurring marketing operations depended on data being transferred, transformed, and refreshed across multiple systems. Manual preparation and refresh dependencies made these workflows harder to maintain and keep current.\n\nI developed the downstream integration processes using FTP ingestion, field mapping, scheduled SQL transformations, and data validation. Working alongside the team responsible for CRM exports, I established reusable processes that automatically prepare and refresh data for operational use.\n\nThese improvements reduced recurring manual preparation and allowed marketing audiences to reflect changes in business activity sooner.",
         "url": "https://ryanscott.org/#work-marketing-audience-automation",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -127,7 +127,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Data Quality & Governance",
-        "abstract": "Designed a reusable SQL audit framework and centralized email suppression rules to flag data inconsistencies and standardize audience eligibility.",
+        "text": "Recurring data quality issues and independently maintained audience rules created a need for more consistent validation and governance.\n\nI designed a reusable SQL audit framework that identifies data inconsistencies, records historical findings, and classifies issues by severity. I also developed a centralized email suppression framework to standardize consent, eligibility, and exclusion rules across marketing workflows.\n\nRather than relying exclusively on individual cleanup requests, these solutions provide repeatable mechanisms for identifying problems, prioritizing corrective action, and maintaining consistent business rules.",
         "url": "https://ryanscott.org/#work-operational-monitoring",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -140,7 +140,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "CRM Modernization & Data Reconciliation",
-        "abstract": "Supported CRM modernization by mapping historical records, validating affiliations, and rebuilding legacy reports for Salesforce and Nimble AMS.",
+        "text": "An enterprise CRM migration introduced changes to record identifiers, data relationships, and reporting structures. Historical business activity still needed to remain accessible and accurately connected to current records.\n\nI reconciled legacy and current CRM data, developed mappings to preserve historical relationships, transformed membership and affiliation records, and validated bulk imports. I also modernized legacy reporting workflows to accommodate the new system's data model.\n\nThis work helped preserve continuity across reporting, marketing, membership, and sales operations throughout the transition.",
         "url": "https://ryanscott.org/#work-legacy-crm-migration",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -153,7 +153,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Sales Intelligence & Workflow Improvement",
-        "abstract": "Redesigned weekly sales lead reports to combine customer engagement, event history, and CRM account details while automating recurring preparation steps.",
+        "text": "Sales representatives needed to identify prospective and returning exhibitors using information distributed across CRM records, historical event participation, and marketing engagement.\n\nI redesigned the recurring lead reports to bring these sources together, providing relevant customer history, recent engagement, assigned representatives, and direct access to Salesforce accounts. I also streamlined recurring report preparation through FTP and Power Automate.\n\nThe resulting workflow gives Sales more useful context for customer follow-up while reducing the manual effort required to prepare recurring reports.",
         "url": "https://ryanscott.org/#work-weekly-sales-leads",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -166,7 +166,7 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Domain-Specific AI Technical Assistant",
-        "abstract": "Developed a custom AI assistant that uses documented, tested SQL patterns to support development in a restricted database environment.",
+        "text": "Developing SQL within iPost's restricted MySQL environment required specialized knowledge of supported syntax and platform-specific limitations that were not consistently addressed in available documentation.\n\nI documented tested SQL patterns, compatible alternatives, and technical constraints in a specialized reference. I then incorporated that knowledge into a custom AI assistant designed to generate compatible SQL and assist with technical troubleshooting.\n\nThe assistant has become a reusable development resource in my own workflow, reducing reliance on trial and error while allowing me to develop and troubleshoot queries more efficiently. Generated code is reviewed and validated before use.",
         "url": "https://ryanscott.org/#work-sql-assistant",
         "author": {
           "@id": "https://ryanscott.org/#person"
@@ -253,164 +253,124 @@
   </section>
 <section id="work" class="section" aria-labelledby="work-heading">
     <div class="container">
-      <h2 id="work-heading">Selected professional work</h2>
+      <h2 id="work-heading">Selected Professional Work</h2>
       <div class="studies">
     <details id="work-ar-aging-reporting" class="case-study">
-      <summary aria-labelledby="work-ar-aging-reporting-title" aria-describedby="work-ar-aging-reporting-summary">
+      <summary aria-labelledby="work-ar-aging-reporting-title">
         <span class="category">Reporting</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-ar-aging-reporting-title">Executive Reporting &amp; Financial Analysis</span>
-          <span id="work-ar-aging-reporting-summary">Developed and validated revenue, membership, and financial reports for executives and operations teams across SEMA and PRI.</span>
-        </span>
+        <span class="case-title" id="work-ar-aging-reporting-title">Executive Reporting &amp; Financial Analysis</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>Comparisons across reporting periods depended on which memberships were active, which charges applied, and what remained outstanding at month-end.</p>
-          <p>I translated those requirements into relational reporting models in Salesforce and reconciled the results with individual transactions and membership records.</p>
-          <dl class="breakdown">
-            <div><dt>Receivables</dt><dd>Used historical snapshots to reconstruct month-end balances and grouped charges by invoice to check for double counting.</dd></div><div><dt>Cancellations</dt><dd>Reconciled charges and refunds against order balances to verify the financial impact of cancellations.</dd></div><div><dt>Membership</dt><dd>Aligned reporting dates and accounted for overlapping membership terms when calculating gains and losses.</dd></div>
-          </dl>
-
-          <p class="outcome">Accounting can review the previous month’s receivables without resetting the reporting date. Membership teams can trace exceptions separately from the reported totals.</p>
+          <p>Leadership across SEMA and PRI requires accurate revenue, membership, and financial reporting to understand organizational performance. Many of these requests involve complex business rules that cannot be addressed through standard reporting alone.</p>
+          <p>I developed custom Salesforce reporting solutions, reconciled financial and membership records, and automated recurring reporting logic to accurately represent historical balances, transactions, and membership activity. These improvements provide leadership and operational teams with more reliable information while reducing manual report preparation.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>Salesforce</li><li>Nimble AMS</li><li>Excel</li><li>Financial reconciliation</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>Executive Reporting</li><li>Salesforce</li><li>Financial Analysis</li><li>Business Intelligence</li></ul>
         </div>
       </div>
     </details><details id="work-payment-reminders" class="case-study">
-      <summary aria-labelledby="work-payment-reminders-title" aria-describedby="work-payment-reminders-summary">
+      <summary aria-labelledby="work-payment-reminders-title">
         <span class="category">Quality assurance</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-payment-reminders-title">Financial Process Integrity</span>
-          <span id="work-payment-reminders-summary">Identified discrepancies in a financial communication workflow before deployment and worked with stakeholders to validate and simplify the process.</span>
-        </span>
+        <span class="case-title" id="work-payment-reminders-title">Financial Process Integrity</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>Finance and Marketing needed to confirm that each payment reminder matched the intended recipient and order.</p>
-          <p>I reorganized the review file around individual orders and their payment links. Together, we checked the revised recipient list against the corresponding orders before release.</p>
-
-
-          <p class="outcome">Reviewers could verify or exclude a specific order in one place, even when it included several line items.</p>
+          <p>During the preparation of a payment-reminder campaign, I identified discrepancies between the intended audience and the underlying financial records before the communication was deployed.</p>
+          <p>My findings prompted a pause in the campaign while I worked with Finance and Marketing to validate the recipients and rebuild the workflow. I reorganized the process around individual orders and their corresponding payment links, making it easier to review and exclude specific transactions.</p>
+          <p>The redesigned workflow addressed the identified discrepancies and provided a more reliable process for reviewing future communications.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>Salesforce</li><li>Audience validation</li><li>Workflow design</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>Business Process Analysis</li><li>Quality Assurance</li><li>Salesforce</li><li>Financial Reconciliation</li></ul>
         </div>
       </div>
     </details><details id="work-marketing-audience-automation" class="case-study">
-      <summary aria-labelledby="work-marketing-audience-automation-title" aria-describedby="work-marketing-audience-automation-summary">
+      <summary aria-labelledby="work-marketing-audience-automation-title">
         <span class="category">Integration</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-marketing-audience-automation-title">Enterprise Data Integration &amp; Automation</span>
-          <span id="work-marketing-audience-automation-summary">Built recurring workflows that turn CRM exports into current audience segments and reporting data, reducing manual preparation.</span>
-        </span>
+        <span class="case-title" id="work-marketing-audience-automation-title">Enterprise Data Integration &amp; Automation</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>Marketing needed audience segments that reflected recent registrations and changes in membership.</p>
-          <p>Working with the colleague who built the Salesforce export, I developed the integration from file delivery onward. I validated field mappings in iPost and compared registration times with scheduled refreshes to determine which segments needed more frequent updates.</p>
-
-          <ol class="flow" aria-label="Workflow"><li>CRM export via FTP</li><li>File ingestion &amp; mapping</li><li>Scheduled SQL transformations</li><li>Audience segments</li></ol>
-          <p class="outcome">Marketing can exclude recent registrants sooner without rebuilding lists by hand. I also used Power Automate to process recurring files for sales reports.</p>
+          <p>Following a CRM transition, recurring marketing operations depended on data being transferred, transformed, and refreshed across multiple systems. Manual preparation and refresh dependencies made these workflows harder to maintain and keep current.</p>
+          <p>I developed the downstream integration processes using FTP ingestion, field mapping, scheduled SQL transformations, and data validation. Working alongside the team responsible for CRM exports, I established reusable processes that automatically prepare and refresh data for operational use.</p>
+          <p>These improvements reduced recurring manual preparation and allowed marketing audiences to reflect changes in business activity sooner.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>Salesforce</li><li>FTP</li><li>SQL</li><li>iPost</li><li>Power Automate</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>SQL</li><li>ETL</li><li>FTP</li><li>Salesforce</li><li>Data Integration</li><li>iPost</li></ul>
         </div>
       </div>
     </details><details id="work-operational-monitoring" class="case-study">
-      <summary aria-labelledby="work-operational-monitoring-title" aria-describedby="work-operational-monitoring-summary">
+      <summary aria-labelledby="work-operational-monitoring-title">
         <span class="category">Data quality</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-operational-monitoring-title">Data Quality &amp; Governance</span>
-          <span id="work-operational-monitoring-summary">Designed a reusable SQL audit framework and centralized email suppression rules to flag data inconsistencies and standardize audience eligibility.</span>
-        </span>
+        <span class="case-title" id="work-operational-monitoring-title">Data Quality &amp; Governance</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>Teams needed to distinguish isolated exceptions from recurring issues and apply the same eligibility rules across audiences.</p>
-          <p>For example, I designed a reachability check that counts each organization once, accounting for multiple contacts and overlapping email exclusions.</p>
-          <dl class="breakdown">
-            <div><dt>SQL audits</dt><dd>Repeatable checks flag duplicates and missing or inconsistent relationships. Historical logs show when issues recur, and severity levels help staff prioritize review.</dd></div><div><dt>Email suppression</dt><dd>A shared framework applies consent and exclusion rules consistently across audiences, giving teams one place to maintain those rules.</dd></div>
-          </dl>
-
-          <p class="outcome">Teams can trace exceptions across imports, prioritize follow-up, and apply the same eligibility checks before each campaign.</p>
+          <p>Recurring data quality issues and independently maintained audience rules created a need for more consistent validation and governance.</p>
+          <p>I designed a reusable SQL audit framework that identifies data inconsistencies, records historical findings, and classifies issues by severity. I also developed a centralized email suppression framework to standardize consent, eligibility, and exclusion rules across marketing workflows.</p>
+          <p>Rather than relying exclusively on individual cleanup requests, these solutions provide repeatable mechanisms for identifying problems, prioritizing corrective action, and maintaining consistent business rules.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>SQL</li><li>iPost</li><li>Exception reporting</li><li>Data governance</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>SQL</li><li>Data Governance</li><li>Data Quality</li><li>Exception Reporting</li></ul>
         </div>
       </div>
     </details><details id="work-legacy-crm-migration" class="case-study">
-      <summary aria-labelledby="work-legacy-crm-migration-title" aria-describedby="work-legacy-crm-migration-summary">
+      <summary aria-labelledby="work-legacy-crm-migration-title">
         <span class="category">Business systems</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-legacy-crm-migration-title">CRM Modernization &amp; Data Reconciliation</span>
-          <span id="work-legacy-crm-migration-summary">Supported CRM modernization by mapping historical records, validating affiliations, and rebuilding legacy reports for Salesforce and Nimble AMS.</span>
-        </span>
+        <span class="case-title" id="work-legacy-crm-migration-title">CRM Modernization &amp; Data Reconciliation</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>The move from NetForum changed account identifiers. Reporting still needed to connect companies to past events and distinguish current affiliations from earlier ones.</p>
-          <p>I mapped legacy identifiers to current accounts, transformed rosters into individual membership relationships, and checked affiliation dates. After testing a sample, I ran bulk imports, remapped exceptions from merged accounts, and reconciled the results with the source records.</p>
-
-
-          <p class="outcome">The rebuilt reports use current account relationships while retaining historical participation for analysis and audience selection.</p>
+          <p>An enterprise CRM migration introduced changes to record identifiers, data relationships, and reporting structures. Historical business activity still needed to remain accessible and accurately connected to current records.</p>
+          <p>I reconciled legacy and current CRM data, developed mappings to preserve historical relationships, transformed membership and affiliation records, and validated bulk imports. I also modernized legacy reporting workflows to accommodate the new system&#39;s data model.</p>
+          <p>This work helped preserve continuity across reporting, marketing, membership, and sales operations throughout the transition.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>NetForum</li><li>Salesforce</li><li>Nimble AMS</li><li>Excel</li><li>Data migration</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>Salesforce</li><li>Nimble AMS</li><li>NetForum</li><li>Data Migration</li><li>Relational Data Modeling</li></ul>
         </div>
       </div>
     </details><details id="work-weekly-sales-leads" class="case-study">
-      <summary aria-labelledby="work-weekly-sales-leads-title" aria-describedby="work-weekly-sales-leads-summary">
+      <summary aria-labelledby="work-weekly-sales-leads-title">
         <span class="category">Sales operations</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-weekly-sales-leads-title">Sales Intelligence &amp; Workflow Improvement</span>
-          <span id="work-weekly-sales-leads-summary">Redesigned weekly sales lead reports to combine customer engagement, event history, and CRM account details while automating recurring preparation steps.</span>
-        </span>
+        <span class="case-title" id="work-weekly-sales-leads-title">Sales Intelligence &amp; Workflow Improvement</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>Sales representatives supporting the SEMA and PRI shows needed to distinguish returning exhibitors from new prospects before following up.</p>
-          <p>I matched campaign activity to Salesforce accounts and added participation history, assigned representatives, and direct account links. Scheduled FTP delivery and Power Automate reduced the manual work of assembling each report.</p>
-
-
-          <p class="outcome">Representatives can review recent engagement in the context of a company’s past participation and open the account directly from the report.</p>
+          <p>Sales representatives needed to identify prospective and returning exhibitors using information distributed across CRM records, historical event participation, and marketing engagement.</p>
+          <p>I redesigned the recurring lead reports to bring these sources together, providing relevant customer history, recent engagement, assigned representatives, and direct access to Salesforce accounts. I also streamlined recurring report preparation through FTP and Power Automate.</p>
+          <p>The resulting workflow gives Sales more useful context for customer follow-up while reducing the manual effort required to prepare recurring reports.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>Salesforce</li><li>Excel</li><li>FTP</li><li>Power Automate</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>Salesforce</li><li>SQL</li><li>Excel</li><li>Power Automate</li><li>Sales Intelligence</li></ul>
         </div>
       </div>
     </details><details id="work-sql-assistant" class="case-study">
-      <summary aria-labelledby="work-sql-assistant-title" aria-describedby="work-sql-assistant-summary">
+      <summary aria-labelledby="work-sql-assistant-title">
         <span class="category">Applied AI</span>
-        <span class="case-intro">
-          <span class="case-title" id="work-sql-assistant-title">Domain-Specific AI Technical Assistant</span>
-          <span id="work-sql-assistant-summary">Developed a custom AI assistant that uses documented, tested SQL patterns to support development in a restricted database environment.</span>
-        </span>
+        <span class="case-title" id="work-sql-assistant-title">Domain-Specific AI Technical Assistant</span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
         <div class="case-text">
-          <p>The platform supported a subset of MySQL. I needed a reliable way to check which query patterns would work before using them in recurring workflows.</p>
-          <p>I tested query patterns, then wrote and maintained a reference covering platform constraints and compatible alternatives. I incorporated it into the assistant and refined the instructions as I encountered new cases.</p>
-
-
-          <p class="outcome">I used the assistant to draft compatible queries and troubleshoot errors, then reviewed and validated the generated SQL in the target environment before use.</p>
+          <p>Developing SQL within iPost&#39;s restricted MySQL environment required specialized knowledge of supported syntax and platform-specific limitations that were not consistently addressed in available documentation.</p>
+          <p>I documented tested SQL patterns, compatible alternatives, and technical constraints in a specialized reference. I then incorporated that knowledge into a custom AI assistant designed to generate compatible SQL and assist with technical troubleshooting.</p>
+          <p>The assistant has become a reusable development resource in my own workflow, reducing reliance on trial and error while allowing me to develop and troubleshoot queries more efficiently. Generated code is reviewed and validated before use.</p>
         </div>
         <div class="methods">
-          <h3>Tools &amp; methods</h3>
-          <ul><li>SQL</li><li>Technical documentation</li><li>Custom AI assistants</li><li>Prompt design</li></ul>
+          <h3>Capabilities</h3>
+          <ul><li>Applied AI</li><li>SQL</li><li>Custom AI Assistants</li><li>Technical Documentation</li></ul>
         </div>
       </div>
     </details>
@@ -461,25 +421,25 @@
       <ul class="project-list">
     <li>
       <a href="/projects/stretch-finder/" aria-labelledby="project-stretch-finder-action project-stretch-finder">
-        <img src="assets/stretch-finder.png" alt="" width="900" height="520" loading="lazy">
+        <img src="assets/stretch-finder.png" alt="" width="1920" height="1440" loading="lazy">
         <h3 id="project-stretch-finder">Back-Fixer-Upper</h3>
-        <p>I designed a body map so you can find videos without knowing the name of a stretch. Choose an area, save useful videos, and keep your history on your device.</p>
+        <p>An interactive exercise discovery application that allows users to find relevant stretching videos by selecting areas of the body. Designed to simplify exercise discovery without requiring users to know specific exercise names, with locally stored favorites and viewing history.</p>
         <p class="project-tools">JavaScript · IndexedDB · GitHub Actions</p>
         <span class="text-link" id="project-stretch-finder-action">Open app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
       </a>
     </li><li>
       <a href="/projects/what-we-eating/" aria-labelledby="project-what-we-eating-action project-what-we-eating">
-        <img src="assets/what-we-eating.png" alt="" width="900" height="520" loading="lazy">
+        <img src="assets/what-we-eating.png" alt="" width="1920" height="1440" loading="lazy">
         <h3 id="project-what-we-eating">So What We Eating?</h3>
-        <p>A restaurant picker that suggests an entire order. I built it to work backward from a group’s budget and party size, using nearby menus and listed prices.</p>
+        <p>A restaurant and meal recommendation application that works backward from a group&#39;s budget and party size. Uses nearby restaurant menus and listed prices to recommend a complete order rather than simply suggesting places to eat.</p>
         <p class="project-tools">TypeScript · Vite · PWA</p>
         <span class="text-link" id="project-what-we-eating-action">Open app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
       </a>
     </li><li>
       <a href="https://www.youtube.com/channel/UCSFw0TyBxyYj2CvZOsq9RCQ" target="_blank" rel="noopener noreferrer" aria-labelledby="project-aseplayer-action project-aseplayer">
-        <img src="assets/aseplayer.svg" alt="" width="900" height="520" loading="lazy">
+        <img src="assets/aseplayer.svg" alt="" width="1920" height="1440" loading="lazy">
         <h3 id="project-aseplayer">AsePlayer</h3>
-        <p>My gaming channel is a long-running experiment in video production. I use viewer feedback and search behavior to choose topics, edit videos, and refine how I present them.</p>
+        <p>An independently developed gaming content channel focused on video production, audience engagement, and content discovery. Uses viewer feedback and search behavior to inform content selection and presentation.</p>
         <p class="project-tools">Video editing · SEO · Community building</p>
         <span class="text-link" id="project-aseplayer-action">Watch channel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
       </a>

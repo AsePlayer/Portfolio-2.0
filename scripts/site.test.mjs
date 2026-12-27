@@ -17,7 +17,7 @@ test('professional case studies, credentials, and contact ship as HTML', () => {
   assert.deepEqual(validateContent(data, root), []);
   const html = renderDocument(data, template, 2026);
   for (const value of [data.hero.subheadline, data.selectedWork.headline, ...data.expertise.items.flatMap(item => [item.title, item.text]),
-    ...examples(data).flatMap(item => [item.title, item.summary, item.challenge, item.approach, item.outcome, ...(item.flow || []), ...item.technologies]),
+    ...examples(data).flatMap(item => [item.title, ...item.paragraphs, ...item.technologies]),
     data.contact.text, ...data.education.items.map(item => item.title)]) {
     assert.ok(html.includes(escapeHtml(value)), 'Missing content: ' + value);
   }
@@ -30,7 +30,7 @@ test('content is escaped in text, attributes, and structured data', () => {
   copy.person.name = 'Ryan <script>alert("x")</script>';
   const example = examples(copy)[0];
   example.title = '" onclick="alert(1)';
-  example.summary = '<img src=x onerror=alert(1)>';
+  example.paragraphs[0] = '<img src=x onerror=alert(1)>';
   examples(copy)[0].technologies[0] = '<script>bad()</script>';
   copy.contact.headline = '"><script>alert(1)</script>';
   const html = renderDocument(copy, template, 2026);
@@ -101,17 +101,14 @@ test('professional work has seven accessible disclosures in the eight-section po
   assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]),
     ['home', 'expertise', 'work', 'experience', 'projects', 'skills', 'education', 'contact']);
   assert.equal((html.match(/<details /g) || []).length, 7);
-  assert.equal((html.match(/<ol class="flow"/g) || []).length, examples(data).filter(x => x.flow).length);
   for (const item of examples(data)) {
     const id = 'work-' + item.id;
     const body = html.split('<details id="' + id + '" class="case-study">')[1].split('</details>')[0];
-    assert.ok(body.includes('<summary aria-labelledby="' + id + '-title" aria-describedby="' + id + '-summary">'));
+    assert.ok(body.includes('<summary aria-labelledby="' + id + '-title">'));
     assert.ok(body.includes('id="' + id + '-title">' + escapeHtml(item.title)));
-    assert.ok(body.includes('id="' + id + '-summary">' + escapeHtml(item.summary)));
-    assert.ok(body.includes(escapeHtml(item.outcome)));
-    for (const entry of item.breakdown || []) {
-      assert.ok(body.includes('<dt>' + escapeHtml(entry.label) + '</dt><dd>' + escapeHtml(entry.text) + '</dd>'));
-    }
+    assert.deepEqual([...body.matchAll(/<p>(.*?)<\/p>/g)].map(match => match[1]), item.paragraphs.map(escapeHtml));
+    assert.ok(body.indexOf('<h3>Capabilities</h3>') > body.lastIndexOf('</p>'));
+    assert.deepEqual([...body.matchAll(/<li>(.*?)<\/li>/g)].map(match => match[1]), item.technologies.map(escapeHtml));
   }
 });
 
@@ -147,23 +144,23 @@ test('retired metrics, resume panels, and unrelated social links fail validation
   }
 });
 
-test('case-study fields, workflows, compact copy, and tools are validated', () => {
+test('case-study fields, narrative paragraphs, and capabilities are validated', () => {
   const edits = [
     copy => { examples(copy)[0].featured = false; },
     copy => { copy.selectedWork.items.at(-1).featured = true; },
     copy => { examples(copy)[1].id = examples(copy)[0].id; },
     copy => { examples(copy)[0].id = 'Invalid ID'; },
     copy => { examples(copy)[0].featured = 'true'; },
-    copy => { delete examples(copy)[0].challenge; },
-    copy => { examples(copy)[0].outcome = []; },
+    copy => { delete examples(copy)[0].paragraphs; },
+    copy => { examples(copy)[0].paragraphs = []; },
     copy => { examples(copy)[0].technologies = []; },
     copy => { examples(copy)[0].technologies = 'SQL'; },
     copy => { examples(copy)[0].technologies = Array(7).fill('SQL'); },
-    copy => { examples(copy)[0].summary = 'A'.repeat(401); },
-    copy => { examples(copy)[0].approach = 'A'.repeat(601); },
+    copy => { examples(copy)[0].paragraphs = 'text'; },
+    copy => { examples(copy)[0].paragraphs[0] = 'A'.repeat(601); },
     copy => { examples(copy)[0].title = 'Magazine Circulation Automation'; },
-    copy => { examples(copy)[0].breakdown = [{label: 'Membership'}]; },
-    copy => { examples(copy)[1].flow = ['Order', null]; }
+    copy => { examples(copy)[0].paragraphs[0] = '  '; },
+    copy => { examples(copy)[1].paragraphs[1] = null; }
   ];
   for (const edit of edits) {
     const copy = structuredClone(data);
@@ -245,8 +242,8 @@ test('public identity stays aligned with Data Operations Coordinator and avoids 
 
 test('case-study structured data stay linked to Person and escape text', () => {
   const copy = structuredClone(data);
-  examples(copy)[0].summary = 'Example </script><script>alert(1)</script>';
-  examples(copy)[0].challenge = '<img src=x onerror=alert(1)>';
+  examples(copy)[0].paragraphs[0] = 'Example </script><script>alert(1)</script>';
+  examples(copy)[0].paragraphs[1] = '<img src=x onerror=alert(1)>';
   const html = renderDocument(copy, template, 2026);
   const blocks = structuredData(html);
   assert.equal(blocks.length, 2);
@@ -259,7 +256,7 @@ test('case-study structured data stay linked to Person and escape text', () => {
     assert.equal(item['@type'], 'CreativeWork');
     assert.equal(item.name, study.title);
     assert.equal(item.author['@id'], blocks[0]['@id']);
-    assert.equal(item.abstract, study.summary);
+    assert.equal(item.text, study.paragraphs.join('\n\n'));
     assert.equal(item.url, data.seo.url + '#work-' + study.id);
   });
   assert.ok(!html.includes('<script>alert(1)') && !html.includes('<img src=x'));
@@ -312,6 +309,17 @@ test('the production share PNG exists, matches its dimensions, and ships correct
   assert.ok(validateContent(copy,root).some((error) => error.includes('dimensions')));
   copy.seo.image.width = '1200';
   assert.ok(validateContent(copy,root).some((error) => error.includes('positive integers')));
+});
+
+test('app screenshots match the 4:3 space reserved in project cards', () => {
+  const html = renderDocument(data, template);
+  for (const {preview} of data.projects.items.filter(item => item.preview?.endsWith('.png'))) {
+    const png = fs.readFileSync(path.join(root, preview));
+    const width = png.readUInt32BE(16);
+    const height = png.readUInt32BE(20);
+    assert.equal(width * 3, height * 4, preview);
+    assert.ok(html.includes(`src="${preview}" alt="" width="${width}" height="${height}"`));
+  }
 });
 
 test('project links and local previews stay separate from professional work', () => {

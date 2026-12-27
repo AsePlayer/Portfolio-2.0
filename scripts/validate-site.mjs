@@ -44,7 +44,7 @@ try {
   if (work?.itemListElement?.length !== studies.length) fail('Professional work structured data differs from content.');
   studies.forEach((study, i) => {
     const item = work?.itemListElement?.[i]?.item;
-    if (item?.['@type'] !== 'CreativeWork' || item?.name !== study.title || item?.abstract !== study.summary || item?.url !== `${data.seo.url}#work-${study.id}` || item?.author?.['@id'] !== schema['@id']) fail(`Structured case study ${study.id} is missing, stale, or not linked to Ryan.`);
+    if (item?.['@type'] !== 'CreativeWork' || item?.name !== study.title || item?.text !== study.paragraphs.join('\n\n') || item?.url !== `${data.seo.url}#work-${study.id}` || item?.author?.['@id'] !== schema['@id']) fail(`Structured case study ${study.id} is missing, stale, or not linked to Ryan.`);
   });
 } catch { fail('JSON-LD metadata could not be parsed.'); }
 if (data?.seo) {
@@ -80,7 +80,7 @@ for (let i = 1; i < sectionOrder.length; i++) {
 }
 for (const study of studies) {
   if (!ids.includes(`work-${study.id}`)) fail(`Missing case study ${study.id}.`);
-  for (const value of [study.title, study.summary, study.challenge, study.approach, study.outcome, ...(study.flow || [])]) {
+  for (const value of [study.title, ...study.paragraphs, ...study.technologies]) {
     if (!html.includes(escapeHtml(value))) fail(`Missing content for case study ${study.id}.`);
   }
 }
